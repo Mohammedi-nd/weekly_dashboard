@@ -45,7 +45,14 @@ AND "automated in[Dropdown]" in (Iravath, "Both Iravath and ND_TEST_BOT")
 AND "Rework week[Labels]" in ("New-week{current_week:02d}-{current_year}", "Rework-week{current_week:02d}-{current_year}") AND cf[12630] = Rework-week{current_week:02d}-{current_year}'''
 Iravath_Rework_TC_Filter_DESCRIPTION = f"Iravath Rework TC filter for week {current_week} of {current_year}."
 
-# Filter 2: ND_TEST_BOT Summary
+#Filter 2: ND_TEST_BOT New TC
+ND_TEST_BOT_New_TC_Filter = f"Week_{current_week:02d}_{current_year}_ND_TEST_BOT_New_TC"
+ND_TEST_BOT_New_TC_Filter_JQL = f'''project = ITN AND type = "Test Case" 
+AND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") 
+AND "Rework week[Labels]" = "New-week{current_week:02d}-{current_year}" '''
+ND_TEST_BOT_New_TC_Filter_DESCRIPTION = f"ND_TEST_BOT New TC filter for week {current_week} of {current_year}."
+
+# Filter : ND_TEST_BOT Summary
 ND_TEST_BOT_Filter = f"NTD_BOT_Week_{current_week:02d}_{current_year}_Summary"
 ND_TEST_BOT_Filter_JQL = f'''project = ITN 
 AND type = "Test Case" 
@@ -53,12 +60,7 @@ AND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TE
 AND ("Rework week[Labels]" in ("New-week{current_week:02d}-{current_year}") OR "Rework week[Labels]" in ("Rework-week{current_week:02d}-{current_year}"))'''
 ND_TEST_BOT_Filter_DESCRIPTION = f"ND_TEST_BOT Summary filter for week {current_week} of {current_year}."
 
-ND_TEST_BOT_New_TC_Filter = f"Week_{current_week:02d}_{current_year}_ND_TEST_BOT_New_TC"
-ND_TEST_BOT_New_TC_Filter_JQL = f'''project = ITN AND type = "Test Case" 
-AND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") 
-AND ("Rework week[Labels]" in (New-week{current_week:02d}-{current_year}) OR "Rework week[Labels]" in (Rework-week{current_week:02d}-{current_year})) AND cf[12630] = New-week{current_week:02d}-{current_year}'''
-ND_TEST_BOT_New_TC_Filter_DESCRIPTION = f"ND_TEST_BOT New TC filter for week {current_week} of {current_year}."
-
+#Filter : ND_TEST_BOT Rework TC
 ND_TEST_BOT_Rework_TC_Filter = f"Week_{current_week:02d}_{current_year}_ND_TEST_BOT_Rework_TC"
 ND_TEST_BOT_Rework_TC_Filter_JQL = f'''project = ITN AND type = "Test Case" 
 AND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") 
@@ -171,11 +173,11 @@ def create_filters():
         print("❌ Failed to create Iravath Filter:", response.status_code, response.text)
         success_1 = False
     # Create Filter 2: ND_TEST_BOT Summary
-    print("Creating ND_TEST_BOT Filter...")
+    print("Creating ND_TEST_BOT New TC Filter...")
     payload = {
-        "name": ND_TEST_BOT_Filter,
-        "jql": ND_TEST_BOT_Filter_JQL,
-        "description": ND_TEST_BOT_Filter_DESCRIPTION,
+        "name": ND_TEST_BOT_New_TC_Filter,
+        "jql": ND_TEST_BOT_New_TC_Filter_JQL,
+        "description": ND_TEST_BOT_New_TC_Filter_DESCRIPTION,
          "sharePermissions": [
             {"type": "authenticated"}
         ],
@@ -189,11 +191,11 @@ def create_filters():
     )
     if response.status_code in [200, 201]:
         filter_id = response.json().get("id")
-        filter_ids["ND_TEST_BOT_Filter"] = filter_id
-        print(f"ND_TEST_BOT Filter ID: {filter_id}")
+        filter_ids["ND_TEST_BOT_New_TC_Filter"] = filter_id
+        print(f"ND_TEST_BOT New TC Filter ID: {filter_id}")
         success_2 = True
     else:
-        print("❌ Failed to create ND_TEST_BOT Filter:", response.status_code, response.text)
+        print("❌ Failed to create ND_TEST_BOT New TC Filter:", response.status_code, response.text)
         success_2 = False
     # Create Filter 3: Automation Overall Summary
     print("Creating Automation Overall Filter...")
@@ -303,35 +305,35 @@ def create_filters():
     # create_single_filter(Overall_Rework_TC_Filter, Overall_Rework_TC_Filter_JQL, Overall_Rework_TC_Filter_DESCRIPTION)
 
     # Create previous week filters
-    Iravath_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Iravath_New_TC"
-    Iravath_New_TC_Filter_JQL_prev = f'''project = ITN \nAND type = "Test Case" \nAND "automated in[Dropdown]" in (Iravath, "Both Iravath and ND_TEST_BOT") \nAND "Rework week[Labels]" in ("New-week{prev_week:02d}-{prev_year}", "Rework-week{prev_week:02d}-{prev_year}") AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
-    Iravath_New_TC_Filter_DESCRIPTION_prev = f"Iravath New TC filter for week {prev_week} of {prev_year}."
+    # Iravath_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Iravath_New_TC"
+    # Iravath_New_TC_Filter_JQL_prev = f'''project = ITN \nAND type = "Test Case" \nAND "automated in[Dropdown]" in (Iravath, "Both Iravath and ND_TEST_BOT") \nAND "Rework week[Labels]" in ("New-week{prev_week:02d}-{prev_year}", "Rework-week{prev_week:02d}-{prev_year}") AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
+    # Iravath_New_TC_Filter_DESCRIPTION_prev = f"Iravath New TC filter for week {prev_week} of {prev_year}."
 
-    Iravath_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Iravath_Rework_TC"
-    Iravath_Rework_TC_Filter_JQL_prev = f'''project = ITN \nAND type = "Test Case" \nAND "automated in[Dropdown]" in (Iravath, "Both Iravath and ND_TEST_BOT") \nAND "Rework week[Labels]" in ("New-week{prev_week:02d}-{prev_year}", "Rework-week{prev_week:02d}-{prev_year}") AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
-    Iravath_Rework_TC_Filter_DESCRIPTION_prev = f"Iravath Rework TC filter for week {prev_week} of {prev_year}."
+    # Iravath_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Iravath_Rework_TC"
+    # Iravath_Rework_TC_Filter_JQL_prev = f'''project = ITN \nAND type = "Test Case" \nAND "automated in[Dropdown]" in (Iravath, "Both Iravath and ND_TEST_BOT") \nAND "Rework week[Labels]" in ("New-week{prev_week:02d}-{prev_year}", "Rework-week{prev_week:02d}-{prev_year}") AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
+    # Iravath_Rework_TC_Filter_DESCRIPTION_prev = f"Iravath Rework TC filter for week {prev_week} of {prev_year}."
 
-    ND_TEST_BOT_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_ND_TEST_BOT_New_TC"
-    ND_TEST_BOT_New_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
-    ND_TEST_BOT_New_TC_Filter_DESCRIPTION_prev = f"ND_TEST_BOT New TC filter for week {prev_week} of {prev_year}."
+    # ND_TEST_BOT_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_ND_TEST_BOT_New_TC"
+    # ND_TEST_BOT_New_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
+    # ND_TEST_BOT_New_TC_Filter_DESCRIPTION_prev = f"ND_TEST_BOT New TC filter for week {prev_week} of {prev_year}."
 
-    ND_TEST_BOT_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_ND_TEST_BOT_Rework_TC"
-    ND_TEST_BOT_Rework_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
-    ND_TEST_BOT_Rework_TC_Filter_DESCRIPTION_prev = f"ND_TEST_BOT Rework TC filter for week {prev_week} of {prev_year}."
+    # ND_TEST_BOT_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_ND_TEST_BOT_Rework_TC"
+    # ND_TEST_BOT_Rework_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
+    # ND_TEST_BOT_Rework_TC_Filter_DESCRIPTION_prev = f"ND_TEST_BOT Rework TC filter for week {prev_week} of {prev_year}."
 
-    Overall_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Overall_New_TC"
-    Overall_New_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, iravath, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
-    Overall_New_TC_Filter_DESCRIPTION_prev = f"Overall New TC filter for week {prev_week} of {prev_year}."
+    # Overall_New_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Overall_New_TC"
+    # Overall_New_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, iravath, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = New-week{prev_week:02d}-{prev_year}'''
+    # Overall_New_TC_Filter_DESCRIPTION_prev = f"Overall New TC filter for week {prev_week} of {prev_year}."
 
-    Overall_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Overall_Rework_TC"
-    Overall_Rework_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, iravath, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
-    Overall_Rework_TC_Filter_DESCRIPTION_prev = f"Overall Rework TC filter for week {prev_week} of {prev_year}."
+    # Overall_Rework_TC_Filter_prev = f"Week_{prev_week:02d}_{prev_year}_Overall_Rework_TC"
+    # Overall_Rework_TC_Filter_JQL_prev = f'''project = ITN AND type = "Test Case" \nAND "automated in[dropdown]" in (nd_test_bot, iravath, fleetedge, "Both Iravath and ND_TEST_BOT") \nAND ("Rework week[Labels]" in (New-week{prev_week:02d}-{prev_year}) OR "Rework week[Labels]" in (Rework-week{prev_week:02d}-{prev_year})) AND cf[12630] = Rework-week{prev_week:02d}-{prev_year}'''
+    # Overall_Rework_TC_Filter_DESCRIPTION_prev = f"Overall Rework TC filter for week {prev_week} of {prev_year}."
 
-    create_single_filter(Iravath_New_TC_Filter_prev, Iravath_New_TC_Filter_JQL_prev, Iravath_New_TC_Filter_DESCRIPTION_prev)
-    create_single_filter(Iravath_Rework_TC_Filter_prev, Iravath_Rework_TC_Filter_JQL_prev, Iravath_Rework_TC_Filter_DESCRIPTION_prev)
-    create_single_filter(ND_TEST_BOT_New_TC_Filter_prev, ND_TEST_BOT_New_TC_Filter_JQL_prev, ND_TEST_BOT_New_TC_Filter_DESCRIPTION_prev)
-    create_single_filter(ND_TEST_BOT_Rework_TC_Filter_prev, ND_TEST_BOT_Rework_TC_Filter_JQL_prev, ND_TEST_BOT_Rework_TC_Filter_DESCRIPTION_prev)
-    create_single_filter(Overall_New_TC_Filter_prev, Overall_New_TC_Filter_JQL_prev, Overall_New_TC_Filter_DESCRIPTION_prev)
-    create_single_filter(Overall_Rework_TC_Filter_prev, Overall_Rework_TC_Filter_JQL_prev, Overall_Rework_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(Iravath_New_TC_Filter_prev, Iravath_New_TC_Filter_JQL_prev, Iravath_New_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(Iravath_Rework_TC_Filter_prev, Iravath_Rework_TC_Filter_JQL_prev, Iravath_Rework_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(ND_TEST_BOT_New_TC_Filter_prev, ND_TEST_BOT_New_TC_Filter_JQL_prev, ND_TEST_BOT_New_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(ND_TEST_BOT_Rework_TC_Filter_prev, ND_TEST_BOT_Rework_TC_Filter_JQL_prev, ND_TEST_BOT_Rework_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(Overall_New_TC_Filter_prev, Overall_New_TC_Filter_JQL_prev, Overall_New_TC_Filter_DESCRIPTION_prev)
+    # create_single_filter(Overall_Rework_TC_Filter_prev, Overall_Rework_TC_Filter_JQL_prev, Overall_Rework_TC_Filter_DESCRIPTION_prev)
 
     return filter_ids
